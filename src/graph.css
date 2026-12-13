@@ -1,0 +1,123 @@
+.graph-editor {
+  padding: 16px 18px;
+  font-size: 13px;
+}
+.graph-editor .segments button {
+  font-size: 13px;
+  justify-content: center;
+  flex: 1;
+}
+.graph-editor select,
+.graph-editor input {
+  opacity: 1;
+  position: static;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  background: var(--canvas);
+  color: var(--text);
+  border: 1px solid var(--track);
+  border-radius: 6px;
+  font: 13px var(--mono);
+  padding: 0 7px;
+}
+.graph-editor input:invalid {
+  border-color: #df7168;
+}
+.graph-editor .start-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.start-node select {
+  width: 76px;
+}
+.edge-list {
+  overflow: auto;
+  max-height: 230px;
+  scrollbar-width: thin;
+}
+.edge-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr) 30px;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  margin: 3px 0;
+}
+.weighted .edge-row {
+  grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr) minmax(60px, 1fr) 30px;
+}
+.edge-head {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  padding-block: 5px;
+  font-size: 12px;
+}
+.edge-row .icon {
+  width: 30px;
+  font-size: 16px;
+}
+.edge-text {
+  display: block;
+  width: 100%;
+  height: 110px;
+  margin-block: 12px;
+  border: 1px solid var(--track);
+  border-radius: 6px;
+}
+.graph-head {
+  padding-inline: 14px;
+  gap: 4px;
+}
+.graph-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 24px;
+  font:
+    13px 'Geist Variable',
+    sans-serif;
+}
+.canvas .network {
+  text-align: center;
+  color: var(--secondary);
+  font: 12px var(--mono);
+  padding: 10px;
+  gap: 4px;
+}
+.network svg {
+  touch-action: none;
+  user-select: none;
+}
+.network marker path {
+  fill: var(--muted);
+  fill: context-stroke;
+}
+.network g[role='button'] {
+  cursor: pointer;
+}
+.network g[role='button']:hover circle {
+  stroke: var(--accent);
+}
+@media (max-width: 600px) {
+  .lesson .graph-head h2,
+  .graph-head .button,
+  .graph-hint {
+    font-size: 12px;
+  }
+  .graph-head h2 svg {
+    display: none;
+  }
+  .graph-head .button {
+    padding: 0 4px;
+  }
+  .canvas .network svg {
+    font-size: 22px;
+  }
+  .network .edge-weight {
+    font-size: 19px;
+  }
+}

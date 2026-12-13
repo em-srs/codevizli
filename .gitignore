@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.playwright-mcp/
+.codex/
+.env
+.env.*
+!.env.example
+DevVizor-guide.md
+*.local

@@ -125,7 +125,7 @@
 #workspaces, .lesson-index { border-top: 1px solid var(--line); }
 .lab-heading, .index-title { padding-top: 34px; }
 .home-labs {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 38px 0 64px;
 }
 .home-labs a {

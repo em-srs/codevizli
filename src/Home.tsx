@@ -6,10 +6,16 @@ import {
 import { lessons, lessonUrl, topics, topicKeys } from './catalog'
 import { categories, protocols, protocolUrl, progressItem } from './protocols/catalog'
 import { Save, useProgress } from './learning'
+import { lessons as oopLessons } from './oop/catalog.ts'
 import { HeroDemo } from './Artwork'
 import './home.css'
 
 const labs = [
+  {
+    name: 'OOP Visualizer', href: '/oop',
+    copy: 'Explore '+oopLessons.length+' guided Java and C++ lessons with connected class diagrams, object state and method dispatch.',
+    art: <><rect x="35" y="5" width="50" height="24" rx="4" /><path d="M60 29v14M25 43h70M25 43v9M95 43v9" /><rect x="5" y="52" width="40" height="22" rx="4" /><rect x="75" y="52" width="40" height="22" rx="4" /></>,
+  },
   {
     name: 'Algorithms', href: '/algorithms',
     copy: 'Try your own inputs and edit graphs across ' + lessons.length + ' algorithm and data structure lessons.',

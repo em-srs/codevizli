@@ -13,6 +13,7 @@ import { findLesson } from './catalog'
 const Home = lazy(() => import('./Home'))
 const Playground = lazy(() => import('./Playground'))
 const LessonPage = lazy(() => import('./Lesson'))
+const Oop = lazy(() => import('./oop/Oop'))
 const Protocols = lazy(() => import('./protocols/Protocols'))
 const pathname = location.pathname.replace(/\/+$/, '') || '/'
 const lesson = pathname.startsWith('/visualizer/') ? findLesson(pathname.split('/')[2]) : undefined
@@ -21,6 +22,7 @@ const nav = [
   ['/algorithms', 'Algorithms'],
   ['/sql', 'SQL Visualizer'],
   ['/protocols', 'Protocol Visualizer'],
+  ['/oop', 'OOP Visualizer'],
   ['/playground', 'Playground'],
 ]
 const title = lesson?.title ?? nav.find(([url]) => url === pathname)?.[1]
@@ -108,6 +110,8 @@ function App() {
             <Library />
           ) : pathname === '/protocols' ? (
             <Protocols />
+          ) : pathname === '/oop' ? (
+            <Oop />
           ) : lesson ? (
             <LessonPage lesson={lesson} />
           ) : workspace ? (

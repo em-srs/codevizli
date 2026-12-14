@@ -1,6 +1,6 @@
 # codevizli
 
-codevizli is an interactive, browser-based learning platform for algorithms, data structures, PostgreSQL, and computer-network protocols.
+codevizli is an interactive, browser-based learning platform for algorithms, object-oriented programming, PostgreSQL, and computer-network protocols.
 
 **Live deployment:** [https://codevizli.sunnyrajrvr.workers.dev/](https://codevizli.sunnyrajrvr.workers.dev/)
 
@@ -9,6 +9,7 @@ The application runs entirely in the browser. Code execution and SQL databases a
 ## Features
 
 - **Algorithm visualizers** - step through 21 sorting, searching, graph, data-structure, backtracking, and recursion lessons.
+- **OOP visualizer** - explore 16 guided Java and C++ lessons with conceptual class relationships, object state, references, and call stacks.
 - **Code playground** - trace JavaScript and Python code line by line, inspect variables and call stacks, and control playback speed.
 - **PostgreSQL visualizer** - run SQL against a temporary PGlite/PostgreSQL database and inspect each clause of a `SELECT` query.
 - **Protocol explorer** - browse 39 protocols, animate network exchanges, switch between network and sequence diagrams, and inspect packet fields.
@@ -28,6 +29,8 @@ The application runs entirely in the browser. Code execution and SQL databases a
 | `/algorithms?filter=saved` | Saved lessons |
 | `/algorithms?filter=done` | Completed lessons |
 | `/visualizer/<lesson-id>` | Individual algorithm visualizer |
+| `/oop` | Object-oriented programming visualizer |
+| `/oop?lesson=virtual` | Open a specific OOP lesson |
 | `/playground` | JavaScript and Python code playground |
 | `/sql` | SQL-only workspace |
 | `/sql?tab=guide` | SQL workspace guide |
@@ -73,6 +76,10 @@ For supported `SELECT` statements, the application reconstructs FROM, JOIN, WHER
 
 The protocol catalog contains 39 ordered lessons across Core, Application, and Security categories. Each lesson includes participants, packet events, stages, fields, timing, and explanatory notes. The UI renders network and sequence-diagram views and exposes packet details as playback advances.
 
+### OOP visualizer
+
+The OOP lessons are scripted teaching scenarios, not a compiler or code execution environment. Each lesson provides read-only Java or C++ source and a sequence of teaching frames describing the active line, conceptual objects, references, object fields, call stack, output, and explanation. The UI renders class relationships and lets learners step, play, search, filter, or jump between frames.
+
 ## Project structure
 
 ```text
@@ -93,6 +100,12 @@ The protocol catalog contains 39 ordered lessons across Core, Application, and S
 │   ├── Player.tsx           # Shared playback controls
 │   ├── learning.tsx         # Progress, bookmarks, dialogs, and tour
 │   ├── implementations.ts   # Generated lesson source code
+│   ├── oop/
+│   │   ├── Oop.tsx          # OOP lesson browser and visualizer
+│   │   ├── catalog.ts       # OOP lesson catalog and frame preparation
+│   │   ├── lessons.ts       # Core Java teaching scenarios
+│   │   ├── extended.ts      # Additional Java and C++ lessons
+│   │   └── Relations.tsx    # Interactive class relationship diagram
 │   └── protocols/
 │       ├── Protocols.tsx    # Protocol explorer UI
 │       ├── catalog.ts       # Protocol catalog
@@ -152,6 +165,7 @@ The suite covers:
 - Graph parsing and generated code behavior
 - PGlite SQL examples and schema changes
 - All 39 protocol lessons, timelines, categories, packet fields, and protocol-specific scenarios
+- OOP lesson frame integrity, dispatch, object relationships, and state
 
 ## Deployment
 
@@ -161,7 +175,7 @@ The live site is deployed on Cloudflare Workers at:
 
 The repository contains a static Vite application and does not include a checked-in Worker entry point or Wrangler configuration. For a Cloudflare Workers/Workers Static Assets deployment, build the project and publish the `dist/` directory through the existing Worker deployment configuration.
 
-The deployment must also provide SPA fallback behavior for direct requests to routes such as `/algorithms`, `/playground`, `/sql`, and `/protocols`.
+The deployment must also provide SPA fallback behavior for direct requests to routes such as `/algorithms`, `/playground`, `/sql`, `/protocols`, and `/oop`.
 
 Example build/publish flow after configuring Wrangler for the Worker:
 

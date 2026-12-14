@@ -115,7 +115,7 @@ export default function Protocols() {
     if (details.current) details.current.scrollTop = 0
   },[step,lesson])
   useEffect(() => {
-    document.title = lesson.title + ' · Protocol Visualizor · codevizli'
+    document.title = lesson.title + ' · Protocol Visualizer · codevizli'
   }, [lesson])
   useEffect(() => {
     const changed = () => setFull(!!document.fullscreenElement)
@@ -169,7 +169,7 @@ export default function Protocols() {
   return (
     <main className={'page protocols'+(hideList?' no-list':'')+(focus?' focus-mode':'')+(drawer?' drawer-open':'')}>
       <div className="net-header">
-        <h1>Protocol Visualizor</h1>
+        <h1>Protocol Visualizer</h1>
         <div className="net-actions">
           <button className="outline-action drawer-toggle" aria-label="Protocols" onClick={toggleList}><List />Library</button>
           <button className="net-find outline-action" aria-label="Search protocols" onClick={()=>open('search')}>

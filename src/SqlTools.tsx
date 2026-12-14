@@ -149,32 +149,17 @@ function PhaseInfo({ frames, index }: { frames: Frame[]; index: number }) {
         : title + ' · ' + count + (count === 1 ? ' row' : ' rows')
   return (
     <section className="phase-info" data-phase={label} aria-live="polite">
+      <Icon />
       <div>
-        <Icon />
-        <div>
-          <small>
-            Step {index + 1} of {frames.length}
-          </small>
+        <strong>
           <b>{label}</b>
-          <span>{title}</span>
-        </div>
-      </div>
-      <div>
-        <small>What’s happening</small>
-        <strong>{summary}</strong>
+          {summary}
+        </strong>
         <p>
           {frame.schemaPreview && label === 'Result'
             ? 'The table shows the updated schema. Choose Before to compare the column definitions.'
             : description}
         </p>
-      </div>
-      <div>
-        <span>
-          <b>{count}</b> rows
-        </span>
-        <span>
-          <b>{columns}</b> columns
-        </span>
       </div>
     </section>
   )
@@ -198,7 +183,7 @@ function Execution({ result, index, seek, playing, speed, setSpeed, play, messag
   }, [frames])
   if (!frame)
     return (
-      <section className="sql-status" role={error ? 'alert' : 'status'}>
+      <section className="surface sql-status" role={error ? 'alert' : 'status'}>
         <Database size={32} />
         <p className={error ? 'error' : ''}>{message}</p>
         {busy && <progress aria-label="Running SQL" />}
@@ -211,47 +196,49 @@ function Execution({ result, index, seek, playing, speed, setSpeed, play, messag
       : frame.table!
   return (
     <section className="sql-execution">
-      <div className="sql-pipeline" aria-label="Query phases">
-        {frames.map((f, i) => {
-          const Icon = stages[f.phase!][0]
-          return (
-            <button
-              key={i}
-              ref={i === index ? active : null}
-              data-phase={f.phase}
-              aria-pressed={i === index}
-              onClick={() => seek(i)}
-            >
-              {i < index ? <CheckCircle /> : <Icon />}
-              {f.phase}
-              {i < frames.length - 1 && <CaretRight />}
-            </button>
-          )
-        })}
-      </div>
-      <div className="sql-controls">
-        <Player
-          unit="Phase"
-          count={frames.length}
-          {...{ index, playing, speed, setSpeed, play, seek }}
-        />
-        <div className="sql-switch">
-          <button aria-pressed={timeline} onClick={() => setTimeline(!timeline)}>
-            <ChartLine />
-            Timeline
-          </button>
-          {['Table', 'Schema', ...(plan ? ['Plan'] : [])].map((v) => (
-            <button key={v} aria-pressed={view === v} onClick={() => setView(v)}>
-              {v === 'Table' ? <Table /> : v === 'Schema' ? <Database /> : <TreeStructure />}
-              {v}
-            </button>
-          ))}
+      <div className="surface sql-phases">
+        <div className="phase-list sql-pipeline" aria-label="Query phases">
+          {frames.map((f, i) => {
+            const Icon = stages[f.phase!][0]
+            return (
+              <button
+                key={i}
+                ref={i === index ? active : null}
+                data-phase={f.phase}
+                aria-pressed={i === index}
+                onClick={() => seek(i)}
+              >
+                {i < index ? <CheckCircle /> : <Icon />}
+                {f.phase}
+                {i < frames.length - 1 && <CaretRight />}
+              </button>
+            )
+          })}
         </div>
+        <div className="sql-controls">
+          <Player
+            unit="Phase"
+            count={frames.length}
+            {...{ index, playing, speed, setSpeed, play, seek }}
+          />
+          <div className="sql-switch">
+            <button aria-pressed={timeline} onClick={() => setTimeline(!timeline)}>
+              <ChartLine />
+              Timeline
+            </button>
+            {['Table', 'Schema', ...(plan ? ['Plan'] : [])].map((v) => (
+              <button key={v} aria-pressed={view === v} onClick={() => setView(v)}>
+                {v === 'Table' ? <Table /> : v === 'Schema' ? <Database /> : <TreeStructure />}
+                {v}
+              </button>
+            ))}
+          </div>
+        </div>
+        <PhaseInfo {...{ frames, index }} />
       </div>
-      <PhaseInfo {...{ frames, index }} />
       <div className="sql-results">
         {timeline && (
-          <div className="sql-timeline">
+          <div className="surface sql-timeline">
             <small>Execution order</small>
             {frames.map((f, i) => {
               const diff = f.count! - (frames[i - 1]?.count ?? f.count!)
@@ -275,7 +262,7 @@ function Execution({ result, index, seek, playing, speed, setSpeed, play, messag
             })}
           </div>
         )}
-        <div className="sql-output">
+        <div className="surface sql-output">
           {view === 'Plan' ? (
             <pre className="overflow-auto p-4">{plan}</pre>
           ) : table.columns.length ? (
@@ -328,15 +315,9 @@ export default function SqlWorkspace(props: Props) {
   const columns = schema ?? (lastSchema?.input === job.input ? lastSchema.rows : []) ?? []
   const tables = Array.from(new Set(columns.map((c) => c.table_name)))
   return (
-    <main className="sql-studio">
+    <main className="page sql-studio">
       <div className="sql-title">
-        <div className="flex items-center gap-3">
-          <Database />
-          <div>
-            <h1>SQL Visualizer</h1>
-            <p>Follow your query through each phase</p>
-          </div>
-        </div>
+        <h1>SQL Visualizer</h1>
         <div className="sql-switch">
           {datasets.map((d, i) => {
             const Icon = [Buildings, ShoppingCart, GraduationCap][i]
@@ -356,7 +337,7 @@ export default function SqlWorkspace(props: Props) {
         </div>
       </div>
       <div className="sql-layout">
-        <aside className="sql-sidebar">
+        <aside className="surface sql-sidebar">
           <div className="sql-switch">
             <button aria-pressed={!arena} onClick={() => setArena(false)}>
               <Database />

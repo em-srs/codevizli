@@ -54,7 +54,7 @@ export default function Editor({ job, line, onEdit }: Props) {
         ? python()
         : job.language === 'JavaScript'
           ? javascript()
-          : sql({ dialect: PostgreSQL }),
+          : [sql({ dialect: PostgreSQL }), EditorView.lineWrapping],
     ],
     [job.language],
   )

@@ -134,7 +134,7 @@ const tour = [
     'Follow a packet',
     'Play a network exchange, switch to the sequence diagram and select a packet to inspect its fields.',
     '/protocols',
-    'Open Protocol Visualizor',
+    'Open Protocol Visualizer',
   ],
   [
     'Trace your own code',

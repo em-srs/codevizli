@@ -88,7 +88,7 @@ export function Home() {
           <a href="/protocols" className="sm:col-span-full">
             <Graph />
             <div>
-              <h3>Protocol Visualizor</h3>
+              <h3>Protocol Visualizer</h3>
               <p>Explore 39 protocols, follow animated network exchanges and inspect individual packets.</p>
             </div>
             <ArrowUpRight />
@@ -222,7 +222,7 @@ export function Library() {
         {network.map((item) => (
           <article key={item.key} className="catalog-card">
             <div className="flex items-center gap-3">
-              <span className="category-label">Protocol Visualizor</span>
+              <span className="category-label">Protocol Visualizer</span>
               {progress.completed.includes('protocol:' + item.key) && <CheckCircle size={18} className="saved" weight="fill" />}
               <div className="ml-auto"><Save lesson={{id: 'protocol:' + item.key, title: item.title}} /></div>
             </div>

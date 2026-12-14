@@ -1,56 +1,32 @@
 .sql-studio {
-  --accent: #77baff;
-  --action: #2167ce;
-  --tint: #489aff18;
-  --success: #63d68b;
-  --filter: #eab666;
-  --ink: white;
-  height: calc(100dvh - 77px);
-  min-height: 655px;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  background: var(--canvas);
+  height: calc(100dvh - 77px);
+  min-height: 650px;
+  max-height: 1100px;
+  padding-block: 38px 18px;
+  gap: 26px;
   font-size: 13px;
-}
-.app:not(.light) .sql-studio {
-  --canvas: #121820;
-  --panel: #171e27;
-  --soft: #202b38;
-  --bg: #10151c;
-  --line: #303a46;
-  --secondary: #c1cddd;
-  --muted: #99a9bd;
-}
-.light .sql-studio {
-  --accent: #175ba9;
-  --success: #177444;
-  --filter: #90560d;
 }
 .sql-title,
 .sql-switch,
 .sql-run,
 .sql-file,
 .sql-controls,
-.sql-pipeline,
 .sql-results,
-.phase-info > div:first-child {
+.phase-info,
+.phase-info strong {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .sql-title {
   justify-content: space-between;
-  padding: 10px clamp(14px, 2vw, 34px);
-  border-bottom: 1px solid var(--line);
-  background-image:
-    linear-gradient(var(--tint) 1px, transparent 1px),
-    linear-gradient(90deg, var(--tint) 1px, transparent 1px);
-  background-size: 40px 40px;
+  flex-wrap: wrap;
 }
 .sql-title h1 {
-  line-height: 1.2;
+  font-size: 38px;
 }
-.sql-title p,
 .sql-sidebar,
 .sql-shortcuts,
 .sql-count,
@@ -58,21 +34,16 @@
 .sql-studio small {
   color: var(--muted);
 }
-.sql-title > div > svg {
-  color: var(--accent);
-  font-size: 40px;
-  padding: 8px;
-  background: var(--tint);
-  border: 1px solid var(--track);
-  border-radius: 9px;
+.sql-studio button:focus-visible {
+  outline-offset: -2px;
 }
-.sql-studio button {
+.sql-studio button:not(.play, .icon) {
   gap: 6px;
 }
-.sql-studio button svg {
+.sql-studio button:not(.play, .icon) svg {
   font-size: 16px;
 }
-.sql-studio button:hover:not(.primary, .play, :disabled) {
+.sql-studio button:hover:not(.primary, .play, :disabled, [aria-pressed='true']) {
   background: var(--soft);
   color: var(--text);
 }
@@ -84,24 +55,22 @@
   gap: 3px;
 }
 .sql-switch button,
-.sql-pipeline button,
 .sql-examples button {
-  padding: 6px 12px;
-  border: 1px solid transparent;
+  padding: 7px 12px;
   white-space: nowrap;
   color: var(--secondary);
   border-radius: 6px;
   justify-content: center;
 }
 .sql-studio button[aria-pressed='true'] {
-  color: var(--tone, var(--accent));
-  background: color-mix(in srgb, var(--tone, var(--accent)) 11%, transparent);
-  border-color: color-mix(in srgb, var(--tone, var(--accent)) 40%, transparent);
+  color: var(--accent);
+  background: var(--tint);
 }
 .sql-layout {
   display: grid;
-  grid-template-columns: clamp(340px, 25vw, 455px) minmax(0, 1fr);
+  grid-template-columns: clamp(315px, 32%, 388px) minmax(0, 1fr);
   min-height: 0;
+  gap: 18px;
 }
 .sql-sidebar,
 .sql-execution,
@@ -113,20 +82,18 @@
   min-height: 0;
 }
 .sql-sidebar {
-  background: var(--panel);
-  border-right: 4px solid var(--line);
   overflow: auto;
 }
 .sql-sidebar > :not(.editor) {
   flex-shrink: 0;
 }
 .sql-sidebar .sql-switch {
-  margin: 7px;
+  margin: 12px;
   background: var(--canvas);
 }
 .sql-sidebar .sql-switch button {
   flex: 1;
-  padding: 8px;
+  padding: 7px;
 }
 .sql-studio summary {
   cursor: pointer;
@@ -134,17 +101,16 @@
 .sql-studio small,
 .sql-examples summary {
   display: block;
-  text-transform: uppercase;
-  font:
-    600 11px 'Geist Variable',
-    sans-serif;
-  letter-spacing: 0.08em;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 .sql-examples,
 .sql-challenge,
 .sql-schema {
-  padding: 8px 13px 13px;
-  max-height: clamp(150px, 27vh, 290px);
+  padding: 4px 15px 15px;
+  max-height: clamp(120px, 100dvh - 650px, 290px);
   overflow: auto;
 }
 .sql-examples summary:after {
@@ -158,14 +124,17 @@
   display: flex;
   gap: 5px;
   flex-wrap: wrap;
-  margin-top: 7px;
+  margin-top: 10px;
 }
 .sql-examples button {
-  border-radius: 20px;
-  border-color: var(--track);
+  border: 1px solid var(--line);
+  background: var(--canvas);
   padding: 4px 10px;
   line-height: 1.4;
   font-size: 12px;
+}
+.sql-examples button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
 }
 .sql-challenge > * {
   margin-block: 6px;
@@ -180,29 +149,31 @@
 }
 .sql-file {
   padding: 9px 14px;
-  background: var(--bg);
+  color: var(--secondary);
   font: 12px var(--mono);
 }
 .sql-sidebar .editor {
   min-height: 158px;
   color: var(--text);
-  border-block: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 .sql-sidebar .cm-content {
   padding-block: 12px;
 }
+.sql-sidebar .cm-scroller {
+  font-size: 13px;
+}
+.sql-sidebar .cm-lineNumbers .cm-gutterElement {
+  min-width: 40px;
+  padding: 0 12px;
+}
 .sql-run {
   padding: 10px 13px;
-  color: var(--accent);
   gap: 14px;
-}
-.sql-studio .primary,
-.sql-studio .play {
-  background: var(--action);
-  color: white;
 }
 .sql-schema {
   max-height: 175px;
+  padding-top: 10px;
   font-size: 12px;
 }
 .sql-schema button {
@@ -238,189 +209,148 @@
   accent-color: var(--accent);
 }
 .sql-status p {
-  font: 14px var(--mono);
+  font-size: 15px;
   max-width: 100%;
   white-space: pre-wrap;
 }
-.sql-studio .error {
-  color: #e67676;
+.light .sql-status .error {
+  color: #b52a33;
 }
-.sql-studio [data-phase='Result'] {
-  --tone: var(--success);
-}
-.sql-studio [data-phase='WHERE'],
-.sql-studio [data-phase='HAVING'] {
-  --tone: var(--filter);
-}
-.sql-pipeline,
-.sql-controls {
-  position: relative;
-  flex-shrink: 0;
-  overflow: auto;
-  padding: 9px 16px;
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
+.sql-phases {
+  flex: none;
 }
 .sql-pipeline {
+  position: relative;
+  padding: 12px;
   gap: 4px;
 }
 .sql-pipeline button {
-  font: 500 12px var(--mono);
-  border-radius: 20px;
+  flex-shrink: 0;
 }
 .sql-pipeline svg:last-child:not(:first-child) {
-  font-size: 12px;
-  margin-left: 8px;
+  margin-left: 4px;
+  color: var(--muted);
 }
 .sql-controls {
   justify-content: space-between;
-  padding-block: 6px;
+  padding: 10px 15px;
   flex-wrap: wrap;
 }
 .sql-controls .playback {
-  display: flex;
-  height: 40px;
+  position: static;
   flex: 1;
-  max-width: 610px;
-  min-width: 330px;
+  min-width: min(360px, 100%);
+  height: auto;
   background: transparent;
   border: 0;
   box-shadow: none;
   padding: 0;
   gap: 10px;
-  position: static;
 }
 .sql-controls .progress {
-  padding: 0;
-  gap: 12px;
-  border: none;
-}
-.sql-controls .progress input {
-  width: 0;
+  padding-left: 10px;
+  gap: 10px;
 }
 .sql-controls .transport {
-  gap: 4px;
-}
-.sql-controls .icon,
-.sql-controls .play {
-  border-radius: 7px;
-  border: 1px solid var(--line);
-  height: 34px;
-  width: 34px;
+  gap: 3px;
 }
 .sql-controls .speed {
   gap: 4px;
-  padding-inline: 4px;
+  padding-inline: 6px;
 }
 .sql-controls .sql-switch {
   font-size: 12px;
+  background: var(--canvas);
 }
 .sql-controls .sql-switch button {
-  padding: 4px 7px;
+  padding: 5px 7px;
+}
+.sql-controls .sql-switch button:first-child {
+  margin-right: 4px;
 }
 .phase-info {
-  --tone: var(--accent);
-  display: grid;
-  grid-template-columns: minmax(148px, 16%) 1fr auto;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--tone);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--tone) 6%, var(--canvas));
-  margin: 12px 18px;
-}
-.phase-info > div {
-  padding: 13px 16px;
-}
-.phase-info > div:first-child {
-  background: color-mix(in srgb, var(--tone) 7%, transparent);
-  color: var(--tone);
-  border-right: 1px solid var(--line);
+  align-items: flex-start;
+  background: var(--canvas);
+  border-top: 1px solid var(--line);
+  padding: 16px 18px;
+  gap: 12px;
 }
 .phase-info svg {
-  font-size: 24px;
-}
-.phase-info > div:first-child b {
-  display: block;
-  font: 500 17px var(--mono);
-  margin-block: 4px;
+  color: var(--accent);
+  font-size: 21px;
 }
 .phase-info strong {
-  display: block;
-  margin-block: 5px;
+  flex-wrap: wrap;
+  font-weight: 580;
+  font-size: 14px;
 }
-.phase-info p,
-.phase-info span {
-  color: var(--secondary);
-  font-size: 12px;
-}
-.phase-info > div:last-child {
-  display: grid;
-  align-content: center;
-  gap: 6px;
-  border-left: 1px solid var(--line);
-}
-.phase-info span b {
+.phase-info b {
   font: 500 14px var(--mono);
-  color: var(--text);
+  color: var(--accent);
+  border-right: 1px solid var(--track);
+  padding-right: 10px;
+}
+.phase-info p {
+  color: var(--secondary);
+  margin-top: 5px;
+  line-height: 1.6;
 }
 .sql-results {
   align-items: stretch;
   flex: 1;
   min-height: 0;
-  padding-right: 18px;
-  gap: 16px;
+  margin-top: 18px;
+  gap: 18px;
 }
 .sql-timeline {
-  flex: 0 0 clamp(153px, 11vw, 205px);
+  flex: 0 0 160px;
   overflow: auto;
-  border-right: 1px solid var(--line);
-  background: var(--panel);
+  padding: 8px;
 }
 .sql-timeline small {
-  padding: 12px;
-  border-block: 1px solid var(--line);
+  padding: 6px 7px 12px;
 }
 .sql-timeline button {
   width: 100%;
   text-align: left;
-  padding: 10px 12px;
-  gap: 10px;
+  padding: 10px 8px;
+  border-radius: 8px;
   font: 500 12px var(--mono);
   color: var(--secondary);
 }
 .sql-timeline button span {
   border-radius: 50%;
   border: 1px solid var(--track);
-  width: 25px;
-  height: 25px;
+  width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.sql-timeline button[aria-pressed='true'] span {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: transparent;
 }
 .sql-timeline button p {
-  font-size: 11px;
+  font: 400 12px 'Geist Variable', sans-serif;
   margin-top: 3px;
   color: var(--muted);
 }
 .sql-timeline em {
   font-style: normal;
-  color: var(--filter);
-}
-.sql-results:only-child,
-.sql-results:has(> .sql-output:only-child) {
-  padding-left: 18px;
+  color: var(--number);
 }
 .sql-output {
   flex: 1;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--panel);
 }
 .sql-grid-scroll {
   overflow: auto;
   flex: 1;
 }
 .sql-output table {
-  font-size: clamp(12px, 0.83vw, 15px);
+  font-size: 12px;
   color: var(--secondary);
   border-collapse: separate;
   border-spacing: 0;
@@ -429,11 +359,12 @@
 .sql-output td {
   border: 0;
   border-bottom: 1px solid var(--line);
-  padding: 9px 14px;
+  padding: 10px;
 }
 .sql-output th {
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  font: 550 13px 'Geist Variable', sans-serif;
+  color: var(--secondary);
+  background: var(--canvas);
   position: sticky;
   top: 0;
 }
@@ -443,9 +374,6 @@
   color: var(--muted);
   background: var(--canvas);
   text-align: center;
-}
-.sql-output tbody tr:nth-child(odd) {
-  background: color-mix(in srgb, var(--accent) 4%, transparent);
 }
 .sql-output tbody tr:hover {
   background: var(--tint);
@@ -465,7 +393,7 @@
 }
 .sql-shortcuts {
   text-align: center;
-  padding-block: 6px;
+  padding: 11px 0 0;
   border: none;
 }
 .sql-studio .site-modal {
@@ -481,73 +409,92 @@
   border-radius: 7px;
   resize: vertical;
 }
-@media (max-width: 1150px) {
-  .sql-controls .sql-switch button svg,
-  .phase-info > div:last-child {
+@media (max-width: 1190px) {
+  .sql-controls .sql-switch button svg {
     display: none;
   }
+  .sql-layout,
   .sql-results {
-    gap: 8px;
-    padding-right: 8px;
+    gap: 12px;
+  }
+  .sql-results {
+    margin-top: 12px;
   }
   .sql-timeline {
-    flex-basis: 135px;
+    flex-basis: 136px;
   }
-  .phase-info {
-    margin: 10px;
+  .sql-timeline button {
+    padding: 9px 4px;
   }
-  .phase-info > div {
-    padding: 10px;
+  .sql-timeline small {
+    font-size: 13px;
+    padding-inline: 4px;
   }
-  .sql-output td,
-  .sql-output th {
-    padding: 8px 10px;
+}
+@media (max-width: 1050px) {
+  .sql-title h1 {
+    font-size: 33px;
+  }
+  .sql-controls .playback {
+    min-width: 100%;
+  }
+  .sql-controls .sql-switch {
+    width: 100%;
+  }
+  .sql-controls .sql-switch button {
+    flex: 1;
+  }
+}
+@media (min-width: 941px) and (max-height: 800px) {
+  .sql-studio {
+    padding-block: 20px 12px;
+    gap: 16px;
+  }
+  .sql-sidebar .editor {
+    min-height: 136px;
+  }
+  .sql-examples,
+  .sql-challenge {
+    max-height: clamp(120px, 100dvh - 605px, 190px);
   }
 }
 @media (max-width: 940px) {
   .sql-studio {
     height: auto;
-    min-height: calc(100dvh - 65px);
-    display: block;
+    min-height: 0;
+    max-height: none;
+    grid-template-rows: auto auto;
   }
   .sql-layout {
-    display: block;
-  }
-  .sql-sidebar {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
   .sql-sidebar .editor {
     flex: none;
     height: 220px;
   }
-  .sql-examples {
-    max-height: 160px;
-  }
-  .sql-execution {
-    min-height: 600px;
+  .sql-examples,
+  .sql-challenge {
+    max-height: 180px;
   }
   .sql-output {
     min-height: 300px;
-  }
-  .sql-grid-scroll {
     max-height: 560px;
   }
-  .sql-title {
-    flex-wrap: wrap;
-  }
   .sql-results {
-    padding: 0 10px;
-  }
-  .sql-controls .playback {
-    min-width: min(320px, 100%);
-    max-width: none;
+    flex: auto;
   }
 }
-@media (max-width: 650px) {
+@media (max-width: 740px) {
+  .sql-studio {
+    padding-block: 22px;
+    gap: 16px;
+  }
+  .sql-title h1 {
+    font-size: 30px;
+  }
   .sql-title .sql-switch {
     width: 100%;
-    overflow-x: auto;
   }
   .sql-switch button {
     font-size: 12px;
@@ -555,57 +502,37 @@
     flex: 1;
   }
   .sql-title .sql-switch svg,
-  .sql-shortcuts,
-  .phase-info > div:first-child svg,
-  .phase-info > div:first-child span {
+  .sql-shortcuts {
     display: none;
   }
   .sql-controls,
   .sql-pipeline {
     padding-inline: 10px;
   }
-  .sql-controls .sql-switch {
-    width: 100%;
-  }
   .sql-controls .playback {
+    display: grid;
+    grid-template-columns: 1fr auto;
     gap: 6px;
-    flex-basis: 100%;
   }
   .sql-controls .progress {
-    gap: 6px;
-  }
-  .sql-controls .progress span,
-  .sql-controls .speed {
-    font-size: 11px;
+    grid-area: 1 / 1 / 2 / 3;
+    border: none;
+    padding-left: 0;
   }
   .phase-info {
-    grid-template-columns: 1fr;
-  }
-  .phase-info > div:first-child {
-    border: none;
-    padding-block: 6px;
-  }
-  .phase-info > div:first-child div {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .phase-info > div:first-child b {
-    margin: 0;
-    font-size: 14px;
+    padding: 14px 12px;
   }
   .sql-results {
     flex-direction: column;
-    padding-bottom: 14px;
   }
   .sql-timeline {
     display: flex;
     flex-basis: auto;
-    gap: 3px;
-    border: none;
+    gap: 4px;
   }
   .sql-timeline button {
     white-space: nowrap;
+    justify-content: center;
     min-width: max-content;
     padding: 8px;
   }
@@ -618,5 +545,16 @@
   }
   .sql-output pre {
     font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .sql-switch button,
+  .sql-sidebar .sql-switch button,
+  .sql-controls .sql-switch button,
+  .sql-schema button {
+    padding-inline: 3px;
+  }
+  .sql-schema {
+    padding-inline: 10px;
   }
 }

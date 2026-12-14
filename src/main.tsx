@@ -19,7 +19,7 @@ const nav = [
   ['/', 'Home'],
   ['/algorithms', 'Algorithms'],
   ['/sql', 'SQL Visualizer'],
-  ['/protocols', 'Protocol Visualizor'],
+  ['/protocols', 'Protocol Visualizer'],
   ['/playground', 'Playground'],
 ]
 const title = lesson?.title ?? nav.find(([url]) => url === pathname)?.[1]
@@ -121,7 +121,7 @@ function App() {
               <Brand />
               <a href="/algorithms">Algorithms</a>
               <a href="/sql?tab=guide">SQL guide</a>
-              <a href="/protocols">Protocol Visualizor</a>
+              <a href="/protocols">Protocol Visualizer</a>
               <button onClick={() => setPopup('tour')}>Tour</button>
               <button onClick={() => setPopup('about')}>About</button>
               <button onClick={() => setPopup('privacy')}>Privacy</button>

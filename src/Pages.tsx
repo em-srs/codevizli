@@ -1,103 +1,15 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowRight,
   ArrowUpRight,
   BookmarkSimple,
   CheckCircle,
-  Code,
-  Database,
-  Graph,
   MagnifyingGlass,
   ArrowLeft,
 } from '@phosphor-icons/react'
 import { lessons, topics, topicKeys, byTopic, lessonUrl } from './catalog'
 import type { Lesson, Topic } from './catalog'
 import { Save, useProgress } from './learning'
-import { SortDemo, TopicArt } from './Artwork'
 import type { Protocol } from './protocols/catalog'
-
-export function Home() {
-  return (
-    <main className="page">
-      <section className="intro">
-        <div className="intro-copy">
-          <h1>
-            See algorithms
-            <br />
-            <em>in motion.</em>
-          </h1>
-          <p>
-            Step through algorithms and SQL queries, trace your own code or follow packets across a network.
-          </p>
-          <div className="intro-actions">
-            <a href="/algorithms" className="primary">
-              Explore algorithms <ArrowRight weight="bold" />
-            </a>
-          </div>
-        </div>
-        <SortDemo />
-      </section>
-      <section className="topics">
-        <div className="section-heading">
-          <h2>Explore by topic</h2>
-          <a className="text-link" href="/algorithms">
-            View all <ArrowRight />
-          </a>
-        </div>
-        <div className="topic-grid">
-          {topicKeys.map((key) => {
-            const count = byTopic(key).length
-            return (
-              <a key={key} href={'/algorithms?category=' + key} className={'topic-card ' + key}>
-                <div>
-                  <h3>{topics[key]}</h3>
-                  <p>
-                    {count} {count === 1 ? 'visualizer' : 'visualizers'}
-                  </p>
-                </div>
-                <TopicArt topic={key} />
-              </a>
-            )
-          })}
-        </div>
-      </section>
-      <section className="labs">
-        <h2>Interactive labs</h2>
-        <div className="lab-grid">
-          <a href="/playground">
-            <Code />
-            <div>
-              <h3>Code playground</h3>
-              <p>
-                Trace Python and JavaScript line by line. Inspect variables and follow each function
-                call.
-              </p>
-            </div>
-            <ArrowUpRight />
-          </a>
-          <a href="/sql">
-            <Database />
-            <div>
-              <h3>SQL visualizer</h3>
-              <p>
-                Write PostgreSQL queries, explore tables and see how each clause shapes your results.
-              </p>
-            </div>
-            <ArrowUpRight />
-          </a>
-          <a href="/protocols" className="sm:col-span-full">
-            <Graph />
-            <div>
-              <h3>Protocol Visualizer</h3>
-              <p>Explore 39 protocols, follow animated network exchanges and inspect individual packets.</p>
-            </div>
-            <ArrowUpRight />
-          </a>
-        </div>
-      </section>
-    </main>
-  )
-}
 
 function CatalogCard({ item }: { item: Lesson }) {
   const done = useProgress().progress.completed.includes(item.id)

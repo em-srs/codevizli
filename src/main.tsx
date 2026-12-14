@@ -6,10 +6,11 @@ import '@fontsource/ibm-plex-mono/400.css'
 import '@fontsource/ibm-plex-mono/500.css'
 import './style.css'
 import './site.css'
-import { Home, Library, Missing } from './Pages'
+import { Library, Missing } from './Pages'
 import { Learning, Modal, Tour } from './learning'
 import { findLesson } from './catalog'
 
+const Home = lazy(() => import('./Home'))
 const Playground = lazy(() => import('./Playground'))
 const LessonPage = lazy(() => import('./Lesson'))
 const Protocols = lazy(() => import('./protocols/Protocols'))
@@ -100,7 +101,7 @@ function App() {
             </div>
           </div>
         </header>
-        <Suspense fallback={<p className="page py-14">Loading {title}…</p>}>
+        <Suspense fallback={<p className="page py-14">Loading {title ?? 'codevizli'}…</p>}>
           {pathname === '/' ? (
             <Home />
           ) : pathname === '/algorithms' ? (

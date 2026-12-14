@@ -17,9 +17,6 @@
 .nav-inner nav,
 .outline-action,
 .text-link,
-.intro-actions,
-.demo-controls,
-.demo-controls label,
 .section-heading,
 footer > div,
 .play-tools {
@@ -210,118 +207,6 @@ footer .brand img {
   cursor: pointer;
   color: var(--accent);
 }
-/* The interactive sample */
-.intro {
-  display: grid;
-  grid-template-columns: 49% 51%;
-  align-items: center;
-  position: relative;
-  padding: clamp(54px, 5.5vw, 82px) 0 clamp(50px, 5vw, 75px);
-}
-.intro-copy {
-  position: relative;
-  z-index: 1;
-}
-.intro h1 {
-  font-size: clamp(49px, 5.55vw, 78px);
-  line-height: 1.04;
-  letter-spacing: -0.065em;
-  font-weight: 645;
-}
-.intro h1 em {
-  font-style: normal;
-  color: var(--accent);
-}
-.intro-copy p {
-  font-size: clamp(16px, 1.32vw, 19px);
-  line-height: 1.58;
-  max-width: 455px;
-  margin: 24px 0 32px;
-  letter-spacing: -0.018em;
-  color: var(--secondary);
-  width: 92%;
-}
-.intro-actions {
-  gap: 14px;
-}
-.intro-actions a {
-  height: 48px;
-  padding-inline: 21px;
-  border-radius: 9px;
-  gap: 11px;
-  font-size: 15px;
-  font-weight: 580;
-  transition: transform 0.2s;
-}
-.intro-actions a:hover,
-.topic-card:hover,
-.lab-grid a:hover {
-  transform: translateY(-3px);
-}
-.intro-actions .primary svg {
-  font-size: 19px;
-}
-.demo {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  margin-block: -20px;
-}
-.demo:before {
-  content: '';
-  position: absolute;
-  inset: -8% -7%;
-  z-index: -1;
-  background: radial-gradient(ellipse, #68b57417 0%, transparent 71%);
-}
-.demo > svg {
-  width: 100%;
-  overflow: visible;
-}
-.prism {
-  font: 500 16px var(--mono);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.prism.lit {
-  filter: drop-shadow(0px 6px 15px #a5e95325);
-}
-.demo-controls {
-  background: var(--canvas);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 6px 8px;
-  gap: 4px;
-  box-shadow: 0 10px 30px #090b0b18;
-}
-.demo-controls label {
-  font-weight: 520;
-  font-size: 13px;
-  position: relative;
-  gap: 16px;
-  padding: 2px 14px 2px 8px;
-  border-right: 1px solid var(--line);
-  margin-right: 6px;
-}
-.demo-controls button {
-  width: 31px;
-  height: 31px;
-  justify-content: center;
-  color: var(--secondary);
-  font-size: 16px;
-  border-radius: 6px;
-}
-.demo-controls button:hover {
-  background: var(--soft);
-}
-.demo-controls button:first-of-type {
-  color: var(--accent);
-}
-.topics {
-  border-top: 1px solid var(--line);
-  padding-top: 38px;
-}
 .topic-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -345,8 +230,6 @@ footer .brand img {
 .recursion {
   --hue: #63d2c5;
 }
-.topic-card,
-.lab-grid a,
 .catalog-card {
   display: flex;
   border-radius: 15px;
@@ -357,64 +240,8 @@ footer .brand img {
     border-color 0.2s;
   position: relative;
 }
-.topic-card {
-  padding: 24px;
-  min-height: 142px;
-  align-items: center;
-  justify-content: space-between;
-  isolation: isolate;
-  overflow: hidden;
-}
-.topic-card:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 90% 60%, var(--hue), transparent 60%);
-  opacity: 0.07;
-  z-index: -1;
-}
-.topic-card:hover,
 .catalog-card:hover {
   border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
-}
-.topic-card p {
-  margin-top: 4px;
-  font-size: 14px;
-}
-.topic-art {
-  width: 40%;
-  max-width: 134px;
-  color: var(--hue);
-  transition: transform 0.3s;
-}
-.topic-card:hover .topic-art {
-  transform: scale(1.08);
-}
-.labs {
-  margin-top: 58px;
-}
-.lab-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 24px;
-}
-.lab-grid a {
-  gap: 20px;
-  padding: 28px;
-  align-items: flex-start;
-}
-.lab-grid svg {
-  font-size: 26px;
-  margin-top: 3px;
-  color: var(--accent);
-}
-.lab-grid svg:last-child {
-  font-size: 20px;
-  color: var(--muted);
-}
-.lab-grid p {
-  margin-top: 7px;
 }
 /* Library */
 .library,
@@ -486,8 +313,7 @@ footer .brand img {
   font-weight: 550;
   font-size: 13px;
 }
-.light .category-label,
-.light .topic-art {
+.light .category-label {
   filter: brightness(0.7);
 }
 .catalog-card .icon {
@@ -783,17 +609,6 @@ footer .brand img {
   .nav-inner nav {
     gap: 16px;
   }
-  .topic-card {
-    padding: 18px;
-    min-height: 125px;
-  }
-  .topic-card h3 {
-    font-size: 18px;
-  }
-  .intro-actions a {
-    padding-inline: 14px;
-    font-size: 14px;
-  }
   .lesson .transport {
     gap: 1px;
   }
@@ -830,13 +645,6 @@ footer .brand img {
   .topic-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .intro-actions {
-    gap: 8px;
-  }
-  .intro-actions a {
-    font-size: 13px;
-    padding-inline: 11px;
-  }
   .lesson-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -869,46 +677,8 @@ footer .brand img {
   }
 }
 @media (max-width: 780px) {
-  .intro {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding-block: 42px 32px;
-  }
-  .intro h1 {
-    font-size: clamp(46px, 10vw, 65px);
-  }
-  .intro-copy p {
-    margin: 17px 0 24px;
-    width: 100%;
-  }
-  .intro-actions a {
-    font-size: 14px;
-    padding-inline: 15px;
-  }
-  .demo {
-    width: min(100%, 490px);
-    margin: 0 auto;
-  }
-  .prism {
-    font-size: 19px;
-  }
-  .topic-grid,
-  .lab-grid {
+  .topic-grid {
     gap: 12px;
-  }
-  .lab-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .topic-card {
-    min-height: 110px;
-    padding: 15px;
-  }
-  .topics {
-    padding-top: 28px;
-  }
-  .topic-card h3 {
-    font-size: 16px;
   }
   .section-heading {
     margin-bottom: 18px;
@@ -949,24 +719,6 @@ footer .brand img {
   }
   .tour svg {
     font-size: 20px;
-  }
-  .intro-actions a {
-    height: 44px;
-    padding-inline: 12px;
-    font-size: 13px;
-    gap: 6px;
-  }
-  .topic-card {
-    align-items: flex-start;
-    flex-direction: column-reverse;
-    gap: 6px;
-  }
-  .topic-art {
-    width: 84px;
-    height: 64px;
-  }
-  .topic-card p {
-    font-size: 12px;
   }
   .library .topic-grid {
     grid-template-columns: 1fr;
@@ -1023,12 +775,6 @@ footer .brand img {
   }
 }
 @media (max-width: 365px) {
-  .intro-actions {
-    flex-wrap: wrap;
-  }
-  .intro h1 {
-    font-size: 40px;
-  }
   .site-actions .icon {
     width: 28px;
   }

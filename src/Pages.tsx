@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -6,6 +6,7 @@ import {
   CheckCircle,
   Code,
   Database,
+  Graph,
   MagnifyingGlass,
   ArrowLeft,
 } from '@phosphor-icons/react'
@@ -13,6 +14,7 @@ import { lessons, topics, topicKeys, byTopic, lessonUrl } from './catalog'
 import type { Lesson, Topic } from './catalog'
 import { Save, useProgress } from './learning'
 import { SortDemo, TopicArt } from './Artwork'
+import type { Protocol } from './protocols/catalog'
 
 export function Home() {
   return (
@@ -25,8 +27,7 @@ export function Home() {
             <em>in motion.</em>
           </h1>
           <p>
-            Step through algorithms, data structures and SQL queries. Change the input and watch each
-            decision unfold.
+            Step through algorithms and SQL queries, trace your own code or follow packets across a network.
           </p>
           <div className="intro-actions">
             <a href="/algorithms" className="primary">
@@ -61,7 +62,7 @@ export function Home() {
         </div>
       </section>
       <section className="labs">
-        <h2>Work with your own code</h2>
+        <h2>Interactive labs</h2>
         <div className="lab-grid">
           <a href="/playground">
             <Code />
@@ -81,6 +82,14 @@ export function Home() {
               <p>
                 Write PostgreSQL queries, explore tables and see how each clause shapes your results.
               </p>
+            </div>
+            <ArrowUpRight />
+          </a>
+          <a href="/protocols" className="sm:col-span-full">
+            <Graph />
+            <div>
+              <h3>Protocol Visualizor</h3>
+              <p>Explore 39 protocols, follow animated network exchanges and inspect individual packets.</p>
             </div>
             <ArrowUpRight />
           </a>
@@ -141,6 +150,18 @@ export function Library() {
         .toLowerCase()
         .includes(query.toLowerCase().trim()),
   )
+  const [protocols, setProtocols] = useState<Protocol[]>([])
+  useEffect(() => {
+    if (filter !== 'all' && !protocols.length) {
+      import('./protocols/catalog').then(module => setProtocols(module.protocols))
+    }
+  }, [filter, protocols.length])
+  const network = protocols.filter((item) =>
+    !category && !level && filter !== 'all' &&
+    (filter === 'saved' ? progress.bookmarks : progress.completed).includes('protocol:' + item.key) &&
+    (item.title + ' ' + item.name + ' protocols ' + item.summary).toLowerCase().includes(query.toLowerCase().trim()),
+  )
+  const count = result.length + network.length
   function update(topic: Topic | '', view: string) {
     setCategory(topic)
     setFilter(view)
@@ -151,13 +172,13 @@ export function Library() {
   }
   return (
     <main className="page library">
-      <h1>Algorithm library</h1>
+      <h1>{filter === 'all' ? 'Algorithm library' : filter === 'saved' ? 'Saved lessons' : 'Completed lessons'}</h1>
       <div className="filter-row">
         <label className="search">
           <MagnifyingGlass size={20} />
           <input
-            aria-label="Search algorithms"
-            placeholder="Search algorithms and data structures"
+            aria-label={filter === 'all' ? 'Search algorithms' : 'Search lessons'}
+            placeholder={filter === 'all' ? 'Search algorithms and data structures' : 'Search lessons'}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -195,14 +216,25 @@ export function Library() {
         ))}
       </div>
       <p role="status" className="mb-4">
-        {result.length} {result.length === 1 ? 'visualizer' : 'visualizers'}
+        {count} {count === 1 ? 'visualizer' : 'visualizers'}
       </p>
       <div className="topic-grid">
+        {network.map((item) => (
+          <article key={item.key} className="catalog-card">
+            <div className="flex items-center gap-3">
+              <span className="category-label">Protocol Visualizor</span>
+              {progress.completed.includes('protocol:' + item.key) && <CheckCircle size={18} className="saved" weight="fill" />}
+              <div className="ml-auto"><Save lesson={{id: 'protocol:' + item.key, title: item.title}} /></div>
+            </div>
+            <h3><a href={'/protocols?lesson=' + item.key}>{item.title}<ArrowUpRight size={18} /></a></h3>
+            <p>{item.summary}</p>
+          </article>
+        ))}
         {result.map((item) => (
           <CatalogCard key={item.id} item={item} />
         ))}
       </div>
-      {!result.length && (
+      {!count && (
         <section className="empty">
           <h2>{filter === 'saved' ? 'No saved lessons here' : 'No matching lessons'}</h2>
           <p>

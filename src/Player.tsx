@@ -9,6 +9,7 @@ import {
 } from '@phosphor-icons/react'
 const speeds = [0.25, 0.5, 1, 1.5, 2, 4]
 type Props = {
+  hasOverview?: boolean
   unit?: string
   count: number
   index: number
@@ -19,6 +20,7 @@ type Props = {
   play: () => void
 }
 export default function Player({
+  hasOverview = false,
   unit = 'Step',
   count,
   index,
@@ -71,7 +73,9 @@ export default function Player({
       </div>
       <div className="progress flex items-center gap-5">
         <span>
-          {unit} <strong>{count ? index + 1 : 0}</strong> / {count}
+          {hasOverview && index === 0 ? 'Overview' : (
+            <>{unit} <strong>{hasOverview ? index : count ? index + 1 : 0}</strong> / {hasOverview ? last : count}</>
+          )}
         </span>
         <input
           type="range"

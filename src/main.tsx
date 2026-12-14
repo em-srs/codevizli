@@ -12,12 +12,14 @@ import { findLesson } from './catalog'
 
 const Playground = lazy(() => import('./Playground'))
 const LessonPage = lazy(() => import('./Lesson'))
+const Protocols = lazy(() => import('./protocols/Protocols'))
 const pathname = location.pathname.replace(/\/+$/, '') || '/'
 const lesson = pathname.startsWith('/visualizer/') ? findLesson(pathname.split('/')[2]) : undefined
 const nav = [
   ['/', 'Home'],
   ['/algorithms', 'Algorithms'],
   ['/sql', 'SQL Visualizer'],
+  ['/protocols', 'Protocol Visualizor'],
   ['/playground', 'Playground'],
 ]
 const title = lesson?.title ?? nav.find(([url]) => url === pathname)?.[1]
@@ -103,6 +105,8 @@ function App() {
             <Home />
           ) : pathname === '/algorithms' ? (
             <Library />
+          ) : pathname === '/protocols' ? (
+            <Protocols />
           ) : lesson ? (
             <LessonPage lesson={lesson} />
           ) : workspace ? (
@@ -117,6 +121,7 @@ function App() {
               <Brand />
               <a href="/algorithms">Algorithms</a>
               <a href="/sql?tab=guide">SQL guide</a>
+              <a href="/protocols">Protocol Visualizor</a>
               <button onClick={() => setPopup('tour')}>Tour</button>
               <button onClick={() => setPopup('about')}>About</button>
               <button onClick={() => setPopup('privacy')}>Privacy</button>
@@ -128,7 +133,7 @@ function App() {
         {popup === 'about' && (
           <Modal title="About codevizli" close={close}>
             <p>
-              codevizli is a free, interactive learning space for algorithms, data structures and SQL.
+              codevizli is a free, interactive learning space for algorithms, data structures, networking and SQL.
               Explore the algorithm library or use the playground to trace your own code.
             </p>
           </Modal>

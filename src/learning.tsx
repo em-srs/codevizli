@@ -2,7 +2,6 @@ import { useState, useEffect, createContext, useContext, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { BookmarkSimple, CheckCircle, X, ArrowRight } from '@phosphor-icons/react'
 import { lessons } from './catalog'
-import type { Lesson } from './catalog'
 
 type List = 'bookmarks' | 'completed'
 type Progress = Record<List, string[]>
@@ -57,7 +56,7 @@ export function Learning({ children }: { children: ReactNode }) {
     </ProgressContext.Provider>
   )
 }
-export function Save({ lesson, complete = false }: { lesson: Lesson; complete?: boolean }) {
+export function Save({ lesson, complete = false }: { lesson: { id: string; title: string }; complete?: boolean }) {
   const { progress, toggle } = useProgress()
   const list = complete ? 'completed' : 'bookmarks'
   const active = progress[list].includes(lesson.id)
@@ -130,6 +129,12 @@ const tour = [
     'Edit a PostgreSQL query and inspect the rows after each supported clause. Try a challenge to check your answer.',
     '/sql',
     'Explore SQL',
+  ],
+  [
+    'Follow a packet',
+    'Play a network exchange, switch to the sequence diagram and select a packet to inspect its fields.',
+    '/protocols',
+    'Open Protocol Visualizor',
   ],
   [
     'Trace your own code',

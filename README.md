@@ -379,10 +379,6 @@ Clearing site data removes drafts, saved lessons, progress, and theme preference
 - The repository does not contain Wrangler configuration or an environment example file.
 - No browser end-to-end test suite is currently checked in. Only Node test suites and the production build are verified.
 
-## Documentation and AI Assistance
-
-This README was generated through repository analysis and AI-assisted documentation work. Architecture and implementation claims are intended to follow the source code. Human verification is still required for deployed infrastructure, credentials, and future changes to the Cloudflare setup.
-
 ## License
 
 No license file is currently present in the repository. The legal terms for reuse, distribution, or contribution should be confirmed with the project owner before the code is reused outside this repository.

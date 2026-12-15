@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Cube, Code, Terminal, Stack, CheckCircle } from '@phosphor-icons/react'
 import Player from '../Player'
-import { lessons, groups } from './catalog.ts'
+import { lessons } from './catalog.ts'
+import LessonBrowser from './LessonBrowser'
 import Relations from './Relations'
 import './oop.css'
 
 export default function Oop() {
   const initial = new URLSearchParams(location.search).get('lesson')
-  const [group,setGroup] = useState('All')
-  const [query,setQuery] = useState('')
   const [answer,setAnswer] = useState<number | null>(null)
   const [selected, setSelected] = useState(lessons.find(l => l.id === initial) ?? lessons[0])
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(1)
   const [inspect, setInspect] = useState('')
+  const current = useRef<HTMLDivElement>(null)
   const source = useRef<HTMLDivElement>(null)
   const frame = selected.frames[index]
   const object = frame.objects.find(o => o.id === inspect) ?? frame.objects.at(-1)
@@ -22,7 +22,14 @@ export default function Oop() {
   useEffect(() => {
     const box = source.current
     const line = box?.querySelector<HTMLElement>('.executing')
-    if (box && line) box.scrollTop = line.offsetTop - box.offsetTop - box.clientHeight / 2
+    if (!box || !line) return
+    const centerLine = () => {
+      box.scrollTop = line.offsetTop - (box.clientHeight - line.offsetHeight) / 2
+    }
+    centerLine()
+    const observer = new ResizeObserver(centerLine)
+    observer.observe(box)
+    return () => observer.disconnect()
   }, [index, selected])
   useEffect(() => {
     document.title = selected.title + ' · OOP Visualizer · codevizli'
@@ -47,37 +54,35 @@ export default function Oop() {
   return (
     <main className="page oop">
       <header className="oop-heading">
-        <div><h1>OOP Visualizer</h1><p>Follow the code. Meet the objects.</p></div>
-        <span className="oop-mode"><Code /> Guided Java & C++ simulations</span>
+        <div><h1>OOP Visualizer</h1></div>
+        <div ref={current} className="oop-current">
+          <h2>{selected.title}</h2>
+          <p>{selected.summary}</p>
+        </div>
+        <span className="oop-mode"><Code /> Guided {selected.language} simulation</span>
       </header>
-      <div className="oop-browse">
-        <div className="oop-filters" aria-label="Lesson categories">{groups.map(g=><button key={g} aria-pressed={g===group} onClick={()=>setGroup(g)}>{g}<small>{g==='All'?lessons.length:lessons.filter(l=>l.group===g).length}</small></button>)}</div>
-        <label className="oop-search">Find a concept<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Try virtual, friend, interface…" /></label>
-      </div>
-      <nav className="oop-lessons" aria-label="OOP lessons">
-        {lessons.filter(l=>(group==='All'||l.group===group)&&(l.title+' '+l.summary+' '+l.language).toLowerCase().includes(query.toLowerCase())).map((lesson) => <button key={lesson.id} aria-pressed={selected.id === lesson.id}
-          onClick={() => { setSelected(lesson); seek(0); setInspect(''); setAnswer(null); history.replaceState(null,'','/oop?lesson='+lesson.id) }}>
-          <span>{lesson.language}</span><div><b>{lesson.title}</b><small>{lesson.summary}</small></div><ArrowRight />
-        </button>)}
-        {!lessons.some(l=>(group==='All'||l.group===group)&&(l.title+' '+l.summary+' '+l.language).toLowerCase().includes(query.toLowerCase())) && <p>No matching lessons. Try another search or category.</p>}
-      </nav>
-      <div className="oop-workspace">
-        <section className="surface oop-code">
-          <div className="oop-panel-title"><Code /><h2>{selected.language === 'C++' ? 'Example.cpp' : 'Example.java'}</h2><span>Read only</span></div>
-          <div ref={source} className="oop-source" aria-label={selected.language+' example'}>
-            {selected.code.split('\n').map((line,i) => <div key={i} className={frame.line === i+1 ? 'executing' : ''} aria-current={frame.line === i+1 ? 'step' : undefined}>
-              <span>{i+1}</span><code>{line}</code>
-            </div>)}
-          </div>
-          <p className="oop-disclosure">These are scripted teaching examples. The code is read only. Each step shows a meaningful event without compiling or executing code.</p>
-        </section>
+      <div className="oop-layout">
+        <LessonBrowser selected={selected} onSelect={lesson => {
+          if (current.current && current.current.getBoundingClientRect().top < 0) {
+            current.current.scrollIntoView({ block: 'start' })
+          }
+          setSelected(lesson)
+          seek(0)
+          setInspect('')
+          setAnswer(null)
+          history.replaceState(null, '', '/oop?lesson=' + lesson.id)
+        }} />
         <section className="surface oop-stage">
           <div className="oop-panel-title"><Cube /><h2>Objects & references</h2><span>Conceptual view</span></div>
+          <section className="oop-explanation" aria-live="polite">
+            <span className="oop-step">{index === selected.frames.length-1 ? <CheckCircle /> : String(index+1).padStart(2,'0')}</span>
+            <div><h2>{frame.title}</h2><p>{frame.note}</p></div>
+          </section>
           <div className="oop-canvas">
             <Relations key={selected.id} lesson={selected} frame={frame} />
-            <p className="oop-relation">{selected.relation}</p>
+            {selected.relation !== selected.summary && <p className="oop-relation">{selected.relation}</p>}
             <div className="oop-object-list">
-              {!frame.objects.length && <div className="oop-empty"><Cube size={40} /><h3>A class is a blueprint.</h3><p>Step forward to create the first object.</p></div>}
+              {!frame.objects.length && <div className="oop-empty"><h3>A class is a blueprint.</h3><p>Step forward to create the first object.</p></div>}
               {frame.objects.map(o => {
                 const refs = Object.entries(frame.refs).filter(([,id]) => id === o.id)
                 return <div key={o.id} className="oop-object-row">
@@ -89,9 +94,17 @@ export default function Oop() {
                 </div>
               })}
             </div>
-            <p className="oop-memory-note">Objects and references are illustrative. Positions do not represent runtime memory addresses.</p>
           </div>
           <Player count={selected.frames.length} {...{index,playing,speed,setSpeed,seek}} play={() => { if(index === selected.frames.length-1) setIndex(0); setPlaying(!playing) }} />
+        </section>
+        <section className="surface oop-code">
+          <div className="oop-panel-title"><Code /><h2>{selected.language === 'C++' ? 'Example.cpp' : 'Example.java'}</h2><span>Read only</span></div>
+          <div ref={source} className="oop-source" aria-label={selected.language+' example'}>
+            {selected.code.split('\n').map((line,i) => <div key={i} className={frame.line === i+1 ? 'executing' : ''} aria-current={frame.line === i+1 ? 'step' : undefined}>
+              <span>{i+1}</span><code>{line}</code>
+            </div>)}
+          </div>
+          <p className="oop-disclosure">Guided example · Code is shown without execution.</p>
         </section>
         <aside className="surface oop-inspector">
           <div className="oop-panel-title"><Stack /><h2>Inspector</h2></div>
@@ -104,14 +117,9 @@ export default function Oop() {
           <section><small><Terminal /> Console output</small><pre>{frame.output.length ? frame.output.join('\n') : 'No output yet.'}</pre></section>
         </aside>
       </div>
-      <section className="surface oop-explanation" aria-live="polite">
-        <span className="oop-step">{index === selected.frames.length-1 ? <CheckCircle /> : String(index+1).padStart(2,'0')}</span>
-        <div><h2>{frame.title}</h2><p>{frame.note}</p></div>
-        <span>{index+1} / {selected.frames.length}</span>
-      </section>
       <section className="oop-step-list" aria-label="Jump to a teaching step">{selected.frames.map((f,i)=><button key={i} aria-pressed={i===index} onClick={()=>seek(i)}><span>{i+1}</span>{f.title}</button>)}</section>
       {selected.question && <section className="surface oop-quiz"><h2>Check your understanding</h2><p>{selected.question.prompt}</p><div>{selected.question.choices.map((choice,i)=><button className="outline-action" key={choice} aria-pressed={answer===i} onClick={()=>setAnswer(i)}>{choice}</button>)}</div>{answer!==null && <p role="status"><b>{answer===selected.question.answer?'Correct. ':'Try again. '}</b>{selected.question.explanation}</p>}</section>}
-      <p className="oop-disclosure">Reference reading · <a href="https://docs.oracle.com/javase/tutorial/java/IandI/override.html" target="_blank" rel="noreferrer">Java method dispatch</a> · <a href="https://en.cppreference.com/w/cpp/language/derived_class.html" target="_blank" rel="noreferrer">C++ inheritance</a> · <a href="https://en.cppreference.com/w/cpp/language/friend.html" target="_blank" rel="noreferrer">Friend declarations</a></p>
+      <p className="oop-disclosure">Object positions are illustrative and do not represent memory addresses. Reference reading · <a href="https://docs.oracle.com/javase/tutorial/java/IandI/override.html" target="_blank" rel="noreferrer">Java method dispatch</a> · <a href="https://en.cppreference.com/w/cpp/language/derived_class.html" target="_blank" rel="noreferrer">C++ inheritance</a> · <a href="https://en.cppreference.com/w/cpp/language/friend.html" target="_blank" rel="noreferrer">Friend declarations</a></p>
     </main>
   )
 }

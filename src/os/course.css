@@ -1,0 +1,199 @@
+@import '../../vendor/os-visualized/course.css' layer(course);
+@import '../theme.css';
+
+/* Keep the course layout, transitions and breakpoint rules in the base layer. */
+:root {
+  --font: 'Geist Variable', sans-serif;
+  --ink: var(--text);
+  --ink-strong: var(--text);
+  --ink-navy: var(--text);
+  --ink-muted: var(--secondary);
+  --ink-faint: var(--muted);
+  --surface: var(--panel);
+  --surface-sunken: var(--soft);
+  --line-soft: var(--line);
+  --card-line: var(--line);
+  --accent-strong: var(--accent);
+  --accent-icon: var(--accent);
+  --accent-ink: var(--accent);
+  --accent-wash: color-mix(in srgb, var(--accent) 14%, var(--panel));
+  --accent-wash-2: var(--tint);
+  --accent-border: color-mix(in srgb, var(--accent) 35%, var(--line));
+  --r-lg: 12px;
+  --r-md: 9px;
+}
+
+body { color: var(--text); }
+:focus-visible { outline-color: var(--accent); }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* Match the main site header while retaining the course navigation. */
+.brand {
+  gap: 10px;
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 730;
+  letter-spacing: -.85px;
+}
+[data-theme="light"] .brand img { filter: brightness(.65); }
+.topnav { height: 100%; gap: clamp(14px, 1.7vw, 28px); }
+.topnav__item {
+  height: 100%;
+  padding-inline: 0;
+  color: var(--secondary);
+  font-size: 14px;
+  gap: 8px;
+}
+.topnav__item:hover, .topnav__item.is-active {
+  color: var(--accent);
+  background: transparent;
+  box-shadow: none;
+}
+.topnav__item.is-active span::after { content: none; }
+.topnav__item.is-active::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+}
+.credit__x { color: var(--bg); background: var(--text); box-shadow: none; }
+.credit__text small, .search__hint, .lang__chev { color: var(--muted); }
+.search, .tool-btn, .lang__btn, .stage__paused, .toast {
+  color: var(--secondary);
+  background: var(--panel);
+  border-color: var(--track);
+  box-shadow: none;
+}
+.search:hover, .tool-btn:hover, .lang__btn:hover, .lang__btn.is-open {
+  background: var(--soft);
+  color: var(--text);
+  border-color: var(--accent-border);
+}
+.lang__btn > .icon:first-child, .finder__field, .finder__close { color: var(--secondary); }
+kbd, .lang__tile, .finder__tile, .finder__enter {
+  color: var(--secondary);
+  background: var(--soft);
+  border-color: var(--track);
+  box-shadow: none;
+}
+.lang__menu, .finder__panel {
+  background: var(--panel);
+  box-shadow: 0 18px 52px -14px #0006;
+}
+.finder { background: #090a0c80; }
+.lang__item:hover, .lang__item:focus-visible { background: var(--soft); }
+.lang__item.is-on, .finder__row.is-selected {
+  background: var(--tint);
+  border-color: var(--accent-border);
+}
+.finder__tile.is-done, .finder__row.is-selected .finder__tile {
+  background: var(--accent-wash);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+/* Lesson tree and reading panels */
+.sidebar::after { background: var(--line); }
+.toc, .step-card__view { scrollbar-color: var(--track) transparent; }
+.toc-chapter__lessons::before, .toc-lesson::before, .crumbs__item + .crumbs__item::before {
+  border-color: var(--line);
+}
+.toc-chapter__head, .goal.is-next, .goal.is-done { color: var(--text); }
+.toc-chapter__icon, .toc-lesson > a, .crumbs__chip, .crumbs__chip .icon { color: var(--secondary); }
+.toc-chapter__head:hover, .toc-lesson > a:hover, .crumbs__chip:hover { background: var(--soft); }
+.toc-chapter__chev, .toc-chapter__count, .toc-lesson.is-done > a,
+.step-card__count, .learn-card__count, .goal, .lessonbar__text small, .lessonbar__time .icon {
+  color: var(--muted);
+}
+.toc-chapter.is-active :is(.toc-chapter__head, .toc-chapter__icon),
+.crumbs__item.is-current .crumbs__chip .icon, .lessonbar__icon, .blk-next small { color: var(--accent); }
+.toc-lesson.is-current > a, .crumbs__item.is-current .crumbs__chip,
+.kind--concept, .blk-callout:not(.is-warning) .blk-callout__icon {
+  background: var(--accent-wash);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  box-shadow: none;
+}
+.toc-mark, .goal__mark { background: var(--canvas); border-color: var(--track); }
+.toc-lesson.is-current:not(.is-done) .toc-mark {
+  background: radial-gradient(circle, var(--accent) 0 2px, transparent 2.5px);
+  border-color: var(--accent);
+}
+.toc-lesson.is-current.is-done .toc-mark {
+  box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--accent);
+}
+.goal.is-next .goal__mark { border-color: var(--accent); }
+.course-progress .meter, .lessonbar__time::before, .blk-seq li:not(:last-child)::before {
+  background: var(--track);
+}
+.card, .course-progress, .lessonbar { border-color: var(--line); box-shadow: none; }
+.lesson__title { letter-spacing: -.045em; font-weight: 640; }
+.step-card__title, .learn-card__title { letter-spacing: -.03em; font-weight: 630; }
+.lesson__summary, .step-card__body p, .blk-check li, .blk-seq li, .blk-number span {
+  color: var(--secondary);
+}
+.step-card__body strong, .blk strong { color: var(--text); }
+.blk-callout:not(.is-warning) { background: var(--tint); border-color: var(--accent-border); }
+.blk-code, .blk-formula, .step-card__body code, .blk code {
+  font-family: var(--mono);
+  color: var(--text);
+  background: var(--soft);
+}
+.blk-code {
+  color: #ededef;
+  background: #101113;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.blk-code code { background: transparent; color: inherit; }
+.blk-diagram, .blk-table, .blk-table td, .blk-compare > div, .blk-number {
+  color: var(--secondary);
+  background: var(--canvas);
+  border-color: var(--line);
+}
+.blk-table th { color: var(--text); background: var(--soft); }
+.md-layer rect, .md-sm:not(.is-bad) rect { fill: var(--soft); stroke: var(--track); }
+.md-layer.is-hw rect { fill: var(--panel); }
+.md-layer.is-os rect, .md-sm.is-in rect { fill: var(--accent-wash); stroke: var(--accent); }
+.md-title, .md-sm:not(.is-bad) .md-sm-k { fill: var(--text); }
+.md-sub, .md-sm:not(.is-bad) .md-sm-v, .md-cap { fill: var(--secondary); }
+
+/* Playback and completion */
+.stepper__step, .btn--ghost {
+  background: var(--canvas);
+  border-color: var(--track);
+  color: var(--secondary);
+}
+.stepper__step.is-done, .stepper__step:not(.is-current):hover, .btn--ghost:enabled:hover {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+.btn { border-radius: 9px; }
+.stepper__step.is-current, .btn--primary, .toc-lesson.is-done .toc-mark, .goal.is-done .goal__mark {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.btn--primary:enabled:hover { filter: brightness(.93); }
+.stepper__step::after { color: var(--bg); background: var(--text); }
+
+/* Neutral platforms and lime connectors retain the diagrams' semantic colors. */
+#iso-grid path { stroke: var(--dot); }
+.stage-svg { filter: none; }
+.ent--pad { filter: grayscale(1); }
+[data-theme="dark"] .ent--pad { filter: invert(1) saturate(.25) contrast(.72); }
+[data-theme="dark"] .pad-label { fill: var(--secondary); }
+.ent--os { filter: hue-rotate(66deg); }
+:is(.link--wire, .link--trace) .w1 { stroke: var(--accent-border); }
+:is(.link--wire, .link--trace) .w2 { stroke: var(--accent); }
+:is(.link--wire, .link--trace) .w3 { stroke: color-mix(in srgb, var(--accent) 65%, white); }
+
+@media (max-width: 639px) {
+  .brand { font-size: 17px; gap: 5px; }
+  .brand img { width: 27px; height: 27px; }
+}
+@media (max-width: 480px) {
+  .brand span { display: none; }
+}

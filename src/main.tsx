@@ -23,6 +23,7 @@ const nav = [
   ['/sql', 'SQL Visualizer'],
   ['/protocols', 'Protocol Visualizer'],
   ['/oop', 'OOP Visualizer'],
+  ['/os', 'OS Visualizer'],
   ['/playground', 'Playground'],
 ]
 const title = lesson?.title ?? nav.find(([url]) => url === pathname)?.[1]
@@ -127,6 +128,7 @@ function App() {
               <a href="/algorithms">Algorithms</a>
               <a href="/sql?tab=guide">SQL guide</a>
               <a href="/protocols">Protocol Visualizer</a>
+              <a href="/os">OS Visualizer</a>
               <button onClick={() => setPopup('tour')}>Tour</button>
               <button onClick={() => setPopup('about')}>About</button>
               <button onClick={() => setPopup('privacy')}>Privacy</button>
@@ -138,7 +140,7 @@ function App() {
         {popup === 'about' && (
           <Modal title="About codevizli" close={close}>
             <p>
-              codevizli is a free, interactive learning space for algorithms, data structures, networking and SQL.
+              codevizli is a free, interactive learning space for algorithms, data structures, operating systems, networking and SQL.
               Explore the algorithm library or use the playground to trace your own code.
             </p>
           </Modal>

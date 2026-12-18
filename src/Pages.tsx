@@ -9,6 +9,7 @@ import {
 import { lessons, topics, topicKeys, byTopic, lessonUrl } from './catalog'
 import type { Lesson, Topic } from './catalog'
 import { Save, useProgress } from './learning'
+import { osLessons } from './os/catalog'
 import type { Protocol } from './protocols/catalog'
 
 function CatalogCard({ item }: { item: Lesson }) {
@@ -73,7 +74,12 @@ export function Library() {
     (filter === 'saved' ? progress.bookmarks : progress.completed).includes('protocol:' + item.key) &&
     (item.title + ' ' + item.name + ' protocols ' + item.summary).toLowerCase().includes(query.toLowerCase().trim()),
   )
-  const count = result.length + network.length
+  const operatingSystems = osLessons.filter((item) =>
+    !category && !level && filter !== 'all' &&
+    (filter === 'saved' ? progress.bookmarks : progress.completed).includes(item.id) &&
+    [item.title, item.type, item.summary].join(' ').toLowerCase().includes(query.toLowerCase().trim()),
+  )
+  const count = result.length + network.length + operatingSystems.length
   function update(topic: Topic | '', view: string) {
     setCategory(topic)
     setFilter(view)
@@ -131,6 +137,17 @@ export function Library() {
         {count} {count === 1 ? 'visualizer' : 'visualizers'}
       </p>
       <div className="topic-grid">
+        {operatingSystems.map((item) => (
+          <article key={item.id} className="catalog-card">
+            <div className="flex items-center gap-3">
+              <span className="category-label">OS Visualizer</span>
+              {progress.completed.includes(item.id) && <CheckCircle size={18} className="saved" weight="fill" />}
+              <div className="ml-auto"><Save lesson={item} /></div>
+            </div>
+            <h3><a href={item.href}>{item.title}<ArrowUpRight size={18} /></a></h3>
+            <p>{item.topic} · {item.detail}</p>
+          </article>
+        ))}
         {network.map((item) => (
           <article key={item.key} className="catalog-card">
             <div className="flex items-center gap-3">

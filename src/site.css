@@ -617,7 +617,7 @@ footer .brand img {
     padding-inline: 10px;
   }
 }
-@media (max-width: 940px) {
+@media (max-width: 1140px) {
   .nav-toggle {
     display: flex;
   }
@@ -642,6 +642,8 @@ footer .brand img {
   .nav-inner {
     height: 64px;
   }
+}
+@media (max-width: 940px) {
   .topic-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -779,4 +781,4 @@ footer .brand img {
     width: 28px;
   }
 }
-@media(min-width:941px) { .nav-inner nav { gap:clamp(12px,1.5vw,22px); } .nav-inner { gap:12px; } .nav-inner nav a { font-size:12px; } }
+@media(min-width:1141px) { .nav-inner nav { gap:clamp(12px,1.5vw,22px); } .nav-inner { gap:12px; } .nav-inner nav a { font-size:12px; } }

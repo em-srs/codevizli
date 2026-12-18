@@ -13,6 +13,14 @@ function read(): Progress {
   } catch {}
   return empty
 }
+// The OS course records completion on its last step and owns that storage key.
+function readOsCompletions(): string[] {
+  try {
+    const value = JSON.parse(localStorage.getItem('os-course:progress:v1') || 'null')
+    if (Array.isArray(value?.done)) return value.done.map((key: string) => 'os:' + key)
+  } catch {}
+  return []
+}
 const ProgressContext = createContext({
   progress: empty,
   toggle: (_list: List, _id: string) => {},
@@ -21,9 +29,13 @@ const ProgressContext = createContext({
 export const useProgress = () => useContext(ProgressContext)
 export function Learning({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState(read)
+  const [osDone, setOsDone] = useState(readOsCompletions)
   const [stored, setStored] = useState(true)
   useEffect(() => {
-    const sync = () => setProgress(read())
+    const sync = () => {
+      setProgress(read())
+      setOsDone(readOsCompletions())
+    }
     window.addEventListener('storage', sync)
     window.addEventListener('pageshow', sync)
     return () => {
@@ -46,7 +58,7 @@ export function Learning({ children }: { children: ReactNode }) {
     }
   }
   return (
-    <ProgressContext.Provider value={{ progress, toggle, stored }}>
+    <ProgressContext.Provider value={{ progress: { ...progress, completed: [...progress.completed, ...osDone] }, toggle, stored }}>
       {!stored && (
         <p role="status" className="text-center p-2">
           Browser storage is unavailable. Progress is temporary.
@@ -135,6 +147,12 @@ const tour = [
     'Play a network exchange, switch to the sequence diagram and select a packet to inspect its fields.',
     '/protocols',
     'Open Protocol Visualizer',
+  ],
+  [
+    'Inside an operating system',
+    'Follow an animated lesson from the CPU to memory and storage. Use the arrow keys to step through each scene.',
+    '/os',
+    'Open OS Visualizer',
   ],
   [
     'Trace your own code',

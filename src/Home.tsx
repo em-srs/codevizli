@@ -7,6 +7,7 @@ import { lessons, lessonUrl, topics, topicKeys } from './catalog'
 import { categories, protocols, protocolUrl, progressItem } from './protocols/catalog'
 import { Save, useProgress } from './learning'
 import { lessons as oopLessons } from './oop/catalog.ts'
+import { osLessons } from './os/catalog'
 import { HeroDemo } from './Artwork'
 import './home.css'
 
@@ -56,6 +57,21 @@ const labs = [
     </>,
   },
   {
+    name: 'OS Visualizer', href: '/os',
+    copy: 'Follow processes through the CPU, memory and storage in ' + osLessons.length + ' animated operating system lessons.',
+    art: <>
+      <path d="M4 38h23m64 0h25M60 3v15m0 40v16" />
+      <path d="M24 38 60 17 96 38v9L60 68 24 47Z" fill="var(--wash)" />
+      <path d="M24 38 60 59 96 38M60 59v9" />
+      <path d="M24 29 60 8 96 29v9L60 59 24 38Z" fill="var(--bg)" />
+      <path d="M24 29 60 50 96 29M60 50v9" />
+      <path d="M24 29 60 8 96 29 60 50Z" fill="var(--wash)" />
+      <text x="60" y="34" fontSize="15" fontWeight="600" textAnchor="middle" fill="currentColor" stroke="none">OS</text>
+      {[[4,38],[116,38],[60,3],[60,74]].map(([x,y]) =>
+        <circle key={x+'-'+y} cx={x} cy={y} r="2.5" fill="var(--bg)" />)}
+    </>,
+  },
+  {
     name: 'Code Playground', href: '/playground',
     copy: 'Run Python or JavaScript line by line. Inspect variables and the call stack as they change.',
     art: <>
@@ -76,6 +92,7 @@ const entries = [
     ...progressItem(item), href: protocolUrl(item), type: 'Protocols', topic: item.category,
     detail: item.layer, summary: item.name + ' ' + item.summary,
   })),
+  ...osLessons,
 ]
 const highlights = ['binary-search', 'protocol:http', 'merge-sort', 'protocol:dns', 'bfs', 'protocol:tcp']
 const featured = highlights.map(id => entries.find(item => item.id === id)!)
@@ -114,6 +131,7 @@ function LessonIndex() {
               <option>All lessons</option>
               <option>Algorithms</option>
               <option>Protocols</option>
+              <option>Operating systems</option>
               <optgroup label="Algorithm topics">
                 {topicKeys.map(key => <option key={key}>{topics[key]}</option>)}
               </optgroup>
@@ -163,7 +181,7 @@ export default function Home() {
       <section className="home-hero grid items-center">
         <div className="hero-copy">
           <h1>Computer science,<br /><em>visualized.</em></h1>
-          <p>Step through algorithms, SQL queries, and network requests. Trace your own Python or JavaScript right in your browser.</p>
+          <p>Explore algorithms, operating systems, SQL queries and network requests. Trace your own Python or JavaScript right in your browser.</p>
           <div className="home-actions flex items-center gap-3 flex-wrap">
             <a href="#workspaces" className="primary">Explore labs <ArrowDown weight="bold" /></a>
             <a href="/playground" className="outline-action">Open playground <ArrowUpRight /></a>

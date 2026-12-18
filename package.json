@@ -4,7 +4,7 @@
   "type": "module",
   "version": "0.1.0",
   "scripts": {
-    "test": "node --test tests/graphs.test.mjs tests/sql.test.mjs tests/protocols.test.mjs tests/oop.test.mjs",
+    "test": "node --test tests/graphs.test.mjs tests/sql.test.mjs tests/protocols.test.mjs tests/oop.test.mjs tests/os.test.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"

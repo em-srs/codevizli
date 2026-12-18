@@ -125,7 +125,8 @@
 #workspaces, .lesson-index { border-top: 1px solid var(--line); }
 .lab-heading, .index-title { padding-top: 34px; }
 .home-labs {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 38px;
   margin: 38px 0 64px;
 }
 .home-labs a {
@@ -139,6 +140,11 @@
 .home-labs a:nth-child(2) { --diagram: var(--function); }
 .home-labs a:nth-child(3) { --diagram: var(--number); }
 .home-labs a:nth-child(4) { --diagram: var(--keyword); }
+.home-labs a:nth-child(5) { --diagram: var(--property); }
+@media (min-width: 941px) {
+  .home-labs a:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .home-labs a:nth-child(3n) { padding-right: 0; }
+}
 .home-labs a > svg {
   color: var(--diagram);
   width: 112px;
@@ -150,7 +156,7 @@
 .home-labs h3 { line-height: 1.22; }
 .home-labs h3 svg { color: var(--muted); font-size: 18px; }
 .home-labs a:hover h3, .home-labs a:hover h3 svg { color: var(--diagram); }
-.home-labs p { margin-top: 10px; max-width: 29ch; font-size: 14px; }
+.home-labs p { margin-top: 10px; max-width: 38ch; font-size: 14px; }
 .index-search {
   height: 40px;
   width: 290px;

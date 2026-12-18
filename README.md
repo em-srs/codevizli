@@ -1,6 +1,6 @@
 # codevizli
 
-**A browser-based interactive learning platform for algorithms, data structures, SQL, networking protocols, object-oriented programming, and code tracing.**
+**A browser-based interactive learning platform for algorithms, data structures, SQL, networking protocols, operating systems, object-oriented programming, and code tracing.**
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-84cc16?style=for-the-badge)](https://codevizli.sunnyrajrvr.workers.dev/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=1f2937)](https://react.dev/)
@@ -187,6 +187,14 @@ The test suite verifies that frames reference real source lines, existing object
 
 The `Learning` provider reads and validates a JSON progress record from `localStorage`. Drafts and lesson exercise state use separate keys. Storage failures fall back to an in-memory state and inform the user that browser storage is unavailable.
 
+## OS Visualizer
+
+Open the OS course at `/os` or search for a topic such as paging in the home lesson library. Use the arrow keys to move between steps, Space to pause or resume, R to replay, and Ctrl/Cmd+K to search. Visiting the last step completes a lesson. The course shares Codevizli’s dark or light theme through `srs:theme` and stores course progress and language preferences under `os-course:` keys. The Codevizli library reads that completion history and keeps bookmarks separately.
+
+The course uses the browser build of [OS Visualized](https://os-visualized.vercel.app/) by Dilum Sanjaya. The application loads it only on `/os`. Its 55 tutorials, 384 steps, local fonts and 21 additional language packs are bundled with the project. Playground, Exercises and Reference are placeholders in the upstream build. The header logo returns to Codevizli.
+
+See [source information](vendor/os-visualized/README.md) and [third-party notices](vendor/os-visualized/NOTICE.txt) before redistributing the course.
+
 ## Routes
 
 | Route | Page |
@@ -199,6 +207,8 @@ The `Learning` provider reads and validates a JSON progress record from `localSt
 | `/visualizer/<lesson-id>` | Algorithm visualizer |
 | `/oop` | OOP visualizer |
 | `/oop?lesson=<lesson-id>` | Open a specific OOP lesson |
+| `/os` | OS Visualizer, resumes the last step |
+| `/os#/<lesson-id>/<step>` | Open a specific OS lesson and step |
 | `/playground` | JavaScript and Python playground |
 | `/sql` | SQL-only workspace |
 | `/sql?tab=guide` | SQL workspace guide |
@@ -262,6 +272,7 @@ The project uses Node's built-in test runner. PGlite and TypeScript source modul
 | `tests/sql.test.mjs` | PGlite setup, SELECT stages, DDL, mutations, and SQL examples | `npm test` | Passed |
 | `tests/protocols.test.mjs` | All 39 protocol timelines, packets, fields, categories, and special scenarios | `npm test` | Passed |
 | `tests/oop.test.mjs` | OOP frame integrity, object references, dispatch, and relationships | `npm test` | Passed |
+| `tests/os.test.mjs` | OS lesson links, step counts and language pack coverage | `npm test` | Passed |
 
 Run the complete suite:
 
@@ -269,7 +280,7 @@ Run the complete suite:
 npm test
 ```
 
-The verified suite contains **17 tests**, and all tests passed during documentation validation.
+The verified suite contains **19 tests**, and all tests passed during documentation validation.
 
 ## Local Development
 
@@ -331,7 +342,7 @@ flowchart LR
     V --> PG[PGlite WASM]
 ```
 
-The host must provide SPA fallback behavior for direct requests to routes such as `/algorithms`, `/playground`, `/sql`, `/protocols`, and `/oop`.
+The host must provide SPA fallback behavior for direct requests to routes such as `/algorithms`, `/playground`, `/sql`, `/protocols`, `/os`, and `/oop`.
 
 Example build and publish flow if the target account and deployment configuration are already available:
 

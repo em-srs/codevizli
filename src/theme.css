@@ -1,0 +1,47 @@
+.app, :root[data-theme] {
+  --bg: #0f1012;
+  --panel: #191a1e;
+  --canvas: #16181c;
+  --line: #303237;
+  --soft: #23252a;
+  --text: #ededef;
+  --secondary: #c1c3cc;
+  --muted: #979ba6;
+  --accent: #b6ef70;
+  --on-accent: #17230f;
+  --bar: #808ca7;
+  --barend: #545f77;
+  --dot: #2b2e36;
+  --track: #3b3e45;
+  --tint: #baff6911;
+  --keyword: #d99cf9;
+  --number: #ffbd86;
+  --string: #b5e598;
+  --function: #8cc5ff;
+  --property: #82dfce;
+  --mono: 'IBM Plex Mono', monospace;
+  color-scheme: dark;
+}
+.light, :root[data-theme="light"] {
+  --bg: #f2f4f6;
+  --panel: #fff;
+  --canvas: #fafbfd;
+  --line: #dcdfe4;
+  --soft: #f0f2f5;
+  --text: #171b24;
+  --secondary: #3c4350;
+  --muted: #626b7a;
+  --accent: #538915;
+  --on-accent: white;
+  --bar: #99a7c4;
+  --barend: #7788ac;
+  --dot: #dfe4ea;
+  --track: #d8dce3;
+  --tint: #90ce391a;
+  --keyword: #8c39aa;
+  --number: #b05210;
+  --string: #246e44;
+  --function: #155d9b;
+  --property: #196559;
+  color-scheme: light;
+}

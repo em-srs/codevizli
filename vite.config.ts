@@ -11,7 +11,7 @@ export default defineConfig({
     react(),
     tailwind(),
     {
-      name: 'local-python-runtime',
+      name: 'local-runtime-assets',
       configureServer(server) {
         server.middlewares.use('/python', (req, res, next) => {
           const name = req.url?.slice(1).split('?')[0] ?? ''
@@ -22,6 +22,11 @@ export default defineConfig({
         })
       },
       generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'os-notice.txt',
+          source: readFileSync('vendor/os-visualized/NOTICE.txt'),
+        })
         for (const name of assets) {
           this.emitFile({ type: 'asset', fileName: 'python/' + name, source: readAsset(name) })
         }

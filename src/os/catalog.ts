@@ -1,0 +1,90 @@
+// Keep the searchable index small. The animated scenes load only on /os.
+const chapters: [string, [string, string, number][]][] = [
+  ['Foundations', [
+    ['what-is-an-os', 'What Is an Operating System?', 7],
+    ['inside-the-computer', 'Inside the Computer', 7],
+    ['interrupts', 'Interrupts', 7],
+    ['booting', 'From Power-On to Login', 7],
+    ['user-kernel-mode', 'User Mode & Kernel Mode', 6],
+    ['system-calls', 'System Calls', 7],
+    ['os-services', 'OS Services', 6],
+    ['kernel-designs', 'Kernel Designs', 7],
+  ]],
+  ['Processes & Threads', [
+    ['what-is-a-process', 'What Is a Process?', 7],
+    ['process-states', 'Process States & the PCB', 7],
+    ['context-switching', 'Context Switching', 6],
+    ['process-lifecycle', 'Creating & Ending Processes', 7],
+    ['ipc', 'Inter-Process Communication', 7],
+    ['threads-vs-processes', 'Threads vs. Processes', 7],
+    ['user-kernel-threads', 'User & Kernel Threads', 6],
+    ['multicore-thread-pools', 'Multicore & Thread Pools', 7],
+  ]],
+  ['CPU Scheduling', [
+    ['scheduling-basics', 'Scheduling Basics', 7],
+    ['fcfs-sjf-srtf', 'FCFS, SJF & SRTF', 7],
+    ['round-robin-priority', 'Round Robin & Priority', 7],
+    ['mlfq', 'Multilevel Feedback Queues', 7],
+    ['multicore-realtime-scheduling', 'Multicore & Real-Time Scheduling', 8],
+  ]],
+  ['Concurrency', [
+    ['race-conditions', 'Race Conditions', 7],
+    ['locks', 'Locks & Atomic Instructions', 7],
+    ['semaphores', 'Semaphores', 7],
+    ['monitors', 'Monitors & Condition Variables', 6],
+    ['classic-problems', 'Classic Synchronization Problems', 8],
+    ['deadlock-conditions', 'How Deadlocks Happen', 7],
+    ['deadlock-prevention', 'Prevention & Avoidance', 7],
+    ['deadlock-detection', 'Detection & Recovery', 7],
+  ]],
+  ['Memory', [
+    ['address-spaces', 'Address Spaces', 7],
+    ['contiguous-allocation', 'Contiguous Allocation & Fragmentation', 7],
+    ['paging', 'Paging', 8],
+    ['tlb', 'The TLB', 7],
+    ['page-table-structures', 'Page Table Structures', 7],
+    ['demand-paging', 'Demand Paging & Page Faults', 7],
+    ['page-replacement', 'Page Replacement', 8],
+    ['thrashing', 'Thrashing & the Working Set', 6],
+    ['cow-mmap', 'Copy-on-Write & Memory-Mapped Files', 7],
+  ]],
+  ['I/O & Storage', [
+    ['talking-to-devices', 'Talking to Devices', 7],
+    ['io-subsystem', 'Drivers & the I/O Subsystem', 7],
+    ['io-request', 'Life of an I/O Request', 7],
+    ['hdd-ssd', 'Hard Drives & SSDs', 7],
+    ['disk-scheduling', 'Disk Scheduling', 7],
+    ['raid', 'RAID', 7],
+  ]],
+  ['File Systems', [
+    ['files-directories', 'Files & Directories', 7],
+    ['file-system-layout', 'Inside a File System', 7],
+    ['block-allocation', 'Allocating Blocks', 7],
+    ['journaling', 'Crash Consistency & Journaling', 7],
+  ]],
+  ['Protection & Security', [
+    ['access-control', 'Protection & Access Control', 7],
+    ['attacks', 'Attacks on the System', 7],
+    ['defenses', 'Defenses', 7],
+  ]],
+  ['Virtualization', [
+    ['virtual-machines', 'Virtual Machines & Hypervisors', 7],
+    ['containers', 'Containers', 7],
+  ]],
+  ['Putting It All Together', [
+    ['life-of-a-program', 'Life of a Program', 8],
+    ['pressing-a-key', 'What Happens When You Press a Key', 7],
+  ]],
+]
+
+export const osLessons = chapters.flatMap(([topic, lessons]) =>
+  lessons.map(([key, title, steps]) => ({
+    id: 'os:' + key,
+    title,
+    topic,
+    type: 'Operating systems',
+    detail: steps + ' steps',
+    summary: 'OS ' + topic,
+    href: '/os#/' + key + '/1',
+  })),
+)
